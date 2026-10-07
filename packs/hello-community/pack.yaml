@@ -1,0 +1,10 @@
+id: hello-community
+version: 0.1.0
+summary: >-
+  A template, not a real pack -- copy this directory to start your own.
+runtime: awdk>=3.7.0
+needs: []
+extras: []
+tools: []
+status: preview
+licence: Apache-2.0

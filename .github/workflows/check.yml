@@ -1,0 +1,28 @@
+name: Check shelf
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  shelf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install awpack
+        run: pip install pyyaml "git+https://github.com/Aitherium/awpack"
+      - name: The shelf is labelled community
+        run: grep -qx 'provenance: community' packs/shelf.yaml
+      - name: Every pack is readable
+        env:
+          AWPACK_SHELF: packs
+        run: |
+          awpack list
+          for d in packs/*/; do awpack show "$(basename "$d")" > /dev/null; done

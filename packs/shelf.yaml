@@ -1,0 +1,4 @@
+# Who stands behind this shelf. awpack reads this: packs here are COMMUNITY packs --
+# nobody at Aitherium built or reviewed them -- so `awpack install` refuses them
+# until you pass --allow-community. Do not change this line in a pull request.
+provenance: community
