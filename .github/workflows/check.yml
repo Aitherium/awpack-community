@@ -19,7 +19,8 @@ jobs:
       - name: Install awpack
         run: pip install pyyaml "git+https://github.com/Aitherium/awpack"
       - name: The shelf is labelled community
-        run: grep -qx 'provenance: community' packs/shelf.yaml
+        run: |
+          grep -qx 'provenance: community' packs/shelf.yaml
       - name: Every pack is readable
         env:
           AWPACK_SHELF: packs
