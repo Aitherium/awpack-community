@@ -3,6 +3,7 @@ version: 0.1.0
 summary: >-
   A template, not a real pack -- copy this directory to start your own.
 runtime: awdk>=3.7.0
+install: awpack install hello-community --allow-community
 needs: []
 extras: []
 tools: []
